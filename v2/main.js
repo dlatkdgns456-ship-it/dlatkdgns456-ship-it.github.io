@@ -29,7 +29,7 @@
   const skillName = i => i < 0 ? (lang === 'ko' ? '전체' : I18N[lang].skills[0]) : (lang === 'ko' ? SKILLS[i].ko : I18N[lang].skills[i + 1]);
   const LANG_RGB = { ko: [126, 232, 182], en: [96, 160, 255], ja: [255, 168, 120] };
   let dotRGB = LANG_RGB.ko, wave = null;           // 언어 바꿀 때 퍼지는 파도
-  const WAVE_SPEED = 1.1, WAVE_BAND = 280;          // px/ms, 파도 폭(px)
+  const WAVE_SPEED = 0.85, WAVE_BAND = 280;          // px/ms, 파도 폭(px)
 
   /* ---------- 부드러운 스크롤 (Lenis) + GSAP ---------- */
   gsap.registerPlugin(ScrollTrigger);
@@ -191,39 +191,105 @@
     ScrollTrigger.refresh();
   }));
 
-  /* ---------- 언어 전환: 점들이 뒤집히며 파도가 지나가고, 지나간 자리부터 글이 바뀜 ---------- */
+  /* ---------- 언어 전환: 파도 앞선이 닿는 순간, 그 자리의 글자·화면이 뒤로 뒤집히며 바뀜 ---------- */
   const targets = () => [
-    ...$$('[data-i18n]').map(el => ({ el, set: () => { el.innerHTML = T(el.dataset.i18n); if (el.matches('[data-words]') && window.__rewrapStatement) window.__rewrapStatement(); } })),
-    ...$$('.p-row').flatMap(r => $$('[data-pi]', r).map(el => ({ el, set: () => { el.textContent = P(+r.dataset.i)[el.dataset.pi]; } }))),
-    ...$$('[data-sk]').map(el => ({ el, set: () => { el.textContent = skillName(+el.dataset.sk); } })),
+    ...$$('[data-i18n]').map(el => ({ el, html: () => T(el.dataset.i18n), after: () => { if (el.matches('[data-words]') && window.__rewrapStatement) window.__rewrapStatement(); } })),
+    ...$$('.p-row').flatMap(r => $$('[data-pi]', r).map(el => ({ el, html: () => esc(P(+r.dataset.i)[el.dataset.pi]) }))),
+    ...$$('[data-sk]').map(el => ({ el, html: () => esc(skillName(+el.dataset.sk)) })),
   ];
-  window.__i18nRefresh = () => { if (lang !== 'ko') targets().forEach(t => t.set()); };
-  const flip = (el, set, delay) => {
-    const r = el.getBoundingClientRect();
-    const onScreen = r.bottom > 0 && r.top < innerHeight && r.width > 0;
-    if (!onScreen || reduce || !el.animate) { setTimeout(set, onScreen ? delay : 0); return; }
-    setTimeout(() => {
-      const a = el.animate([{ transform: 'perspective(700px) rotateX(0deg)', opacity: 1, filter: 'blur(0px)' }, { transform: 'perspective(700px) rotateX(88deg)', opacity: 0, filter: 'blur(6px)' }], { duration: 220, easing: 'ease-in' });
-      a.onfinish = () => { set(); el.animate([{ transform: 'perspective(700px) rotateX(-88deg)', opacity: 0, filter: 'blur(6px)' }, { transform: 'perspective(700px) rotateX(0deg)', opacity: 1, filter: 'blur(0px)' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
-    }, delay);
+  window.__i18nRefresh = () => targets().forEach(t => { t.el.innerHTML = t.html(); t.after && t.after(); });
+  // 글을 단어 단위 조각으로 나눔 (강조 태그는 그대로 둠)
+  const splitWords = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) frag.appendChild(document.createTextNode(' '));
+          else { const sp = document.createElement('span'); sp.className = 'fw'; sp.textContent = w; frag.appendChild(sp); }
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && !n.classList.contains('fw')) splitWords(n);
+    });
   };
+  const visible = r => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && r.width > 0;
+  const FLIP_OUT = [{ transform: 'perspective(600px) rotateX(0deg)', opacity: 1 }, { transform: 'perspective(600px) rotateX(90deg)', opacity: 0.2 }];
+  const FLIP_IN = [{ transform: 'perspective(600px) rotateX(-90deg)', opacity: 0.2 }, { transform: 'perspective(600px) rotateX(0deg)', opacity: 1 }];
+  // 앞선이 (x,y)에 닿는 시각(ms) = 점들이 가장 높이 솟는 순간
+  let W0 = null;
+  const hitAt = (x, y) => W0.t0 + (Math.hypot(x - W0.x, y - W0.y) + WAVE_BAND / 2) / WAVE_SPEED;
+  const at = (time, fn) => setTimeout(fn, Math.max(0, time - performance.now()));
+  // 번역 글: 이전 글은 앞선이 닿는 순서대로 뒤로 넘어가고, 같은 자리에서 새 글이 넘어옴
+  function sweepText({ el, html, after }) {
+    const next = html();
+    const r = el.getBoundingClientRect();
+    if (!visible(r) || reduce) { el.innerHTML = next; after && after(); return; }
+    const prevPos = el.style.position;
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    el.innerHTML = `<span class="fx-old">${el.innerHTML}</span><span class="fx-new" aria-hidden="true">${next}</span>`;
+    const oldBox = $('.fx-old', el), newBox = $('.fx-new', el);
+    splitWords(oldBox); splitWords(newBox);
+    let last = 0;
+    $$('.fw', newBox).forEach(w => { w.style.opacity = 0; });
+    $$('.fw', oldBox).forEach(w => {
+      const b = w.getBoundingClientRect(), t = hitAt(b.left + b.width / 2, b.top + b.height / 2);
+      last = Math.max(last, t);
+      at(t - 130, () => { const a = w.animate(FLIP_OUT, { duration: 260, easing: 'ease-in', fill: 'forwards' }); });
+    });
+    $$('.fw', newBox).forEach(w => {
+      const b = w.getBoundingClientRect(), t = hitAt(b.left + b.width / 2, b.top + b.height / 2);
+      last = Math.max(last, t);
+      at(t + 110, () => { w.style.opacity = ''; w.animate(FLIP_IN, { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); });
+    });
+    at(last + 600, () => { el.innerHTML = next; el.style.position = prevPos; after && after(); });
+  }
+  // 글이 안 바뀌는 화면 요소도 파도가 닿을 때 한 번 뒤로 뒤집힘 (화면 전체가 넘어가는 느낌)
+  // 큰 제목은 글자 하나하나가 파도 닿는 순서대로 넘어감 (먼 글자는 파도가 올 때까지 그대로)
+  const LETTERS = '.hero-title .line>span:not([data-i18n]), .sec-title';
+  const splitChars = el => {
+    if (el.dataset.split) return; el.dataset.split = 1;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        [...n.textContent].forEach(c => {
+          if (/\s/.test(c)) { frag.appendChild(document.createTextNode(c)); return; }
+          const sp = document.createElement('span'); sp.className = 'fc'; sp.textContent = c; frag.appendChild(sp);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el);
+  };
+  const DECOR = '.hero-intro em, .p-num, .p-thumb, .card i, .skill svg, .skill .txt-ic, .chip:not([data-i18n]):not([data-sk]), .btn, .nav a, .lang, .logo3d-cap b, .scroll-cue';
+  function flipDecor() {
+    $$(LETTERS).forEach(el => { if (visible(el.getBoundingClientRect()) && !reduce) splitChars(el); });
+    $$(DECOR + ', .fc').forEach(el => {
+      const b = el.getBoundingClientRect(); if (!visible(b) || reduce) return;
+      const t = hitAt(b.left + b.width / 2, b.top + b.height / 2);
+      at(t - 160, () => el.animate([
+        { transform: 'perspective(800px) rotateX(0deg)' },
+        { transform: 'perspective(800px) rotateX(90deg)', offset: .4 },
+        { transform: 'perspective(800px) rotateX(-90deg)', offset: .401 },
+        { transform: 'perspective(800px) rotateX(0deg)' }
+      ], { duration: 640, easing: 'cubic-bezier(.4,0,.2,1)' }));
+    });
+  }
   function setLang(next, ox, oy, animate) {
     if (next === lang || !(next === 'ko' || I18N[next])) return;
     const from = LANG_RGB[lang]; lang = next;
     document.documentElement.lang = next;
     $$('.lang button').forEach(b => { const on = b.dataset.lang === next; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
     try { localStorage.setItem('pf-lang', next); } catch (e) {}
-    if (!animate) { targets().forEach(t => t.set()); dotRGB = LANG_RGB[next]; if (openIdx >= 0) openDetail(openIdx, true); return; }
-    wave = { x: ox * dpr, y: oy * dpr, t0: performance.now(), from, to: LANG_RGB[next] };
+    if (!animate) { window.__i18nRefresh(); dotRGB = LANG_RGB[next]; if (openIdx >= 0) openDetail(openIdx, true); return; }
+    const t0 = performance.now();
+    wave = { x: ox * dpr, y: oy * dpr, t0, from, to: LANG_RGB[next] };
+    W0 = { x: ox, y: oy, t0 };
     if (reduce) requestAnimationFrame(draw);
     setTimeout(() => { dotRGB = LANG_RGB[next]; }, 500);
-    targets().forEach(({ el, set }) => {
-      const r = el.getBoundingClientRect();
-      const d = Math.hypot(r.left + r.width / 2 - ox, r.top + r.height / 2 - oy);
-      flip(el, set, d / WAVE_SPEED + WAVE_BAND / WAVE_SPEED * 0.45);
-    });
+    targets().forEach(sweepText);
+    flipDecor();
     if (openIdx >= 0) setTimeout(() => openDetail(openIdx, true), 300);
-    setTimeout(() => ScrollTrigger.refresh(), 2200);
+    setTimeout(() => ScrollTrigger.refresh(), 2600);
   }
   $$('.lang button').forEach(b => b.addEventListener('click', e => {
     const r = b.getBoundingClientRect();
@@ -231,8 +297,8 @@
   }));
   const qs = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('pf-lang'); } catch (e) {}
-  const first = qs || saved;
-  if (first && first !== 'ko') setLang(first, 0, 0, false);
+  const first = ['ko', 'en', 'ja'].includes(qs) ? qs : (['ko', 'en', 'ja'].includes(saved) ? saved : 'en');   // 처음 오면 영어
+  if (first !== 'ko') setLang(first, 0, 0, false);
 
   /* ---------- 등장 효과 ---------- */
   if (reduce) return;

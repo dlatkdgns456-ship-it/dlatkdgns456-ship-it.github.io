@@ -203,3 +203,8 @@ img{display:block;max-width:100%}
 html[lang=ja]{--body:"Noto Sans JP","Pretendard Variable",Pretendard,sans-serif}
 html[lang=ja] .p-title,html[lang=ja] .statement-text{letter-spacing:-.02em}
 [data-i18n]{backface-visibility:hidden}
+.fx-old,.fx-new{display:inline}
+.fx-new{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.fw{display:inline-block;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform}
+.p-title .fx-new{white-space:nowrap}
+.fc{display:inline-block;backface-visibility:hidden;will-change:transform}
