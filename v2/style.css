@@ -57,7 +57,7 @@ img{display:block;max-width:100%}
 /* section head */
 .work,.about,.strengths{padding:clamp(80px,12vh,160px) var(--pad)}
 .sec-head{display:grid;grid-template-columns:auto 1fr;gap:28px 6vw;align-items:end;border-bottom:1px solid var(--line);padding-bottom:28px}
-.sec-title{font:900 clamp(48px,8.5vw,150px)/.9 var(--display);letter-spacing:-.06em}
+.sec-title{font:900 clamp(48px,8.5vw,150px)/1 var(--display);letter-spacing:-.06em;padding-bottom:.14em;margin-bottom:-.14em}
 .slash{color:var(--a3);margin-right:.06em;font-weight:500}
 .sec-lead{font-size:clamp(16px,1.3vw,20px);line-height:1.7;color:var(--mute);max-width:560px;justify-self:end;font-weight:300}
 .blur-in{opacity:0;filter:blur(18px);transform:translateY(40px)}
@@ -194,3 +194,12 @@ img{display:block;max-width:100%}
 .logo3d-cap{position:absolute;left:var(--pad);right:var(--pad);bottom:40px;display:flex;justify-content:space-between;font:500 13px/1 var(--display);letter-spacing:.08em;color:var(--dim);pointer-events:none}
 .logo3d-cap b{color:var(--a2)}
 @media (max-width:720px){.logo3d{height:180vh}.logo3d-cap{flex-direction:column;gap:10px}}
+
+/* language switch */
+.lang{display:flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.55);border-radius:10px}
+.lang button{font:700 12px/1 var(--display);letter-spacing:.08em;color:#fff;padding:9px 11px;border-radius:7px;opacity:.6;transition:.25s}
+.lang button:hover{opacity:1}
+.lang button.is-on{background:#fff;color:#000;opacity:1}
+html[lang=ja]{--body:"Noto Sans JP","Pretendard Variable",Pretendard,sans-serif}
+html[lang=ja] .p-title,html[lang=ja] .statement-text{letter-spacing:-.02em}
+[data-i18n]{backface-visibility:hidden}

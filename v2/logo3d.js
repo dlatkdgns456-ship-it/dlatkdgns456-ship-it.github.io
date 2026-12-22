@@ -7,7 +7,7 @@ const canvas = document.querySelector('[data-logo3d]');
 const section = document.getElementById('logo3d');
 const coarse = matchMedia('(pointer: coarse)').matches;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (coarse) document.querySelector('[data-logo-hint]').textContent = '손가락으로 돌리거나 스크롤해 보세요';
+if (coarse) { const h = document.querySelector('[data-logo-hint]'); h.dataset.i18n = 'logo.hint.touch'; h.textContent = '손가락으로 돌리거나 스크롤해 보세요'; window.__i18nRefresh && window.__i18nRefresh(); }
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
