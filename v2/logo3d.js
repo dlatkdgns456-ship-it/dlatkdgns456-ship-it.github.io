@@ -87,7 +87,7 @@ function loop() {
   const t = clock.getElapsedTime(), p = progress();
   if (lastX === null) { dragV *= 0.94; drag += dragV; }
   const idle = coarse || reduce ? Math.sin(t * 0.6) * 0.3 : 0;
-  const ty = mx * 0.55 + (p - 0.5) * Math.PI * 2 + drag + idle;   // 좌우: 마우스 + 스크롤 한 바퀴(가운데에서 정면) + 손가락
+  const ty = mx * 0.55 + p * Math.PI * 2 + drag + idle;   // 좌우: 마우스 + 스크롤 한 바퀴(들어올 때·나갈 때 정면) + 손가락
   const tx = my * 0.35 + Math.sin(p * Math.PI) * 0.15 + (coarse ? Math.sin(t * 0.8) * 0.1 : 0);
   rot.x += (tx - rot.x) * 0.08; rot.y += (ty - rot.y) * 0.08;
   group.rotation.set(rot.x, rot.y, 0);
