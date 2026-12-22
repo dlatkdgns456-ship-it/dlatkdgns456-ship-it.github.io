@@ -47,7 +47,7 @@ window.PROJECTS = [
     "dl": false
    },
    {
-    "href": "../assets/ppt/nanuri-homepage.pptx",
+    "href": "assets/ppt/nanuri-homepage.pptx",
     "label": "PPT 다운로드",
     "dl": true
    }
@@ -55,35 +55,35 @@ window.PROJECTS = [
   "slides": [
    {
     "cap": "프로젝트 표지",
-    "src": "../assets/slides/nanuri/slide-01.webp?v=20261215"
+    "src": "assets/slides/nanuri/slide-01.webp?v=20261215"
    },
    {
     "cap": "프로젝트 개요",
-    "src": "../assets/slides/nanuri/slide-02.webp?v=20261215"
+    "src": "assets/slides/nanuri/slide-02.webp?v=20261215"
    },
    {
     "cap": "메뉴 구조 개편",
-    "src": "../assets/slides/nanuri/slide-03.webp?v=20261215"
+    "src": "assets/slides/nanuri/slide-03.webp?v=20261215"
    },
    {
     "cap": "신청 페이지 개편",
-    "src": "../assets/slides/nanuri/slide-04.webp?v=20261215"
+    "src": "assets/slides/nanuri/slide-04.webp?v=20261215"
    },
    {
     "cap": "가사서비스 통합 안내",
-    "src": "../assets/slides/nanuri/slide-05.webp?v=20261215"
+    "src": "assets/slides/nanuri/slide-05.webp?v=20261215"
    },
    {
     "cap": "4개 언어 지원",
-    "src": "../assets/slides/nanuri/slide-06.webp?v=20261215"
+    "src": "assets/slides/nanuri/slide-06.webp?v=20261215"
    },
    {
     "cap": "관리자 연동 구조",
-    "src": "../assets/slides/nanuri/slide-07.webp?v=20261215"
+    "src": "assets/slides/nanuri/slide-07.webp?v=20261215"
    },
    {
     "cap": "결과와 배운 점",
-    "src": "../assets/slides/nanuri/slide-08.webp?v=20261215"
+    "src": "assets/slides/nanuri/slide-08.webp?v=20261215"
    }
   ]
  },
@@ -135,7 +135,7 @@ window.PROJECTS = [
     "dl": false
    },
    {
-    "href": "../assets/ppt/nanuri-data-analytics.pptx",
+    "href": "assets/ppt/nanuri-data-analytics.pptx",
     "label": "PPT 다운로드",
     "dl": true
    }
@@ -143,51 +143,51 @@ window.PROJECTS = [
   "slides": [
    {
     "cap": "프로젝트 표지",
-    "src": "../assets/slides/nanuri-data/slide-01.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-01.webp?v=20261221"
    },
    {
     "cap": "사이트맵·robots 주소 바로잡기",
-    "src": "../assets/slides/nanuri-data/slide-02.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-02.webp?v=20261221"
    },
    {
     "cap": "방문 통계 태그 설치",
-    "src": "../assets/slides/nanuri-data/slide-03.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-03.webp?v=20261221"
    },
    {
     "cap": "전화 버튼 클릭 측정",
-    "src": "../assets/slides/nanuri-data/slide-04.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-04.webp?v=20261221"
    },
    {
     "cap": "개인정보처리방침 갱신",
-    "src": "../assets/slides/nanuri-data/slide-05.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-05.webp?v=20261221"
    },
    {
     "cap": "지표 설계",
-    "src": "../assets/slides/nanuri-data/slide-06.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-06.webp?v=20261221"
    },
    {
     "cap": "Looker Studio 대시보드",
-    "src": "../assets/slides/nanuri-data/slide-07.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-07.webp?v=20261221"
    },
    {
     "cap": "BigQuery로 직접 묻기",
-    "src": "../assets/slides/nanuri-data/slide-08.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-08.webp?v=20261221"
    },
    {
     "cap": "분류 버그 수정",
-    "src": "../assets/slides/nanuri-data/slide-09.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-09.webp?v=20261221"
    },
    {
     "cap": "첫 분석 결과",
-    "src": "../assets/slides/nanuri-data/slide-10.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-10.webp?v=20261221"
    },
    {
     "cap": "월간 보고",
-    "src": "../assets/slides/nanuri-data/slide-11.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-11.webp?v=20261221"
    },
    {
     "cap": "결과와 배운 점",
-    "src": "../assets/slides/nanuri-data/slide-12.webp?v=20261221"
+    "src": "assets/slides/nanuri-data/slide-12.webp?v=20261221"
    }
   ]
  },
@@ -242,15 +242,15 @@ window.PROJECTS = [
   "slides": [
    {
     "cap": "",
-    "src": "../assets/images/pengjun/park-pengjun.webp"
+    "src": "assets/images/pengjun/park-pengjun.webp"
    },
    {
     "cap": "",
-    "src": "../assets/images/pengjun/choi-pengul.webp"
+    "src": "assets/images/pengjun/choi-pengul.webp"
    },
    {
     "cap": "",
-    "src": "../assets/images/pengjun/date-episode.webp"
+    "src": "assets/images/pengjun/date-episode.webp"
    }
   ]
  },
@@ -302,7 +302,7 @@ window.PROJECTS = [
     "dl": false
    },
    {
-    "href": "../assets/docs/project-pdfs/newsroom-ai-presentation.pdf",
+    "href": "assets/docs/project-pdfs/newsroom-ai-presentation.pdf",
     "label": "발표자료 PDF",
     "dl": true
    }
@@ -310,35 +310,35 @@ window.PROJECTS = [
   "slides": [
    {
     "cap": "",
-    "src": "../assets/slides/newsroom/slide-01.webp?v=20260724"
+    "src": "assets/slides/newsroom/slide-01.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/newsroom/slide-02.webp?v=20260724"
+    "src": "assets/slides/newsroom/slide-02.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/newsroom/slide-04.webp?v=20260724"
+    "src": "assets/slides/newsroom/slide-04.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/newsroom/slide-09.webp?v=20260724"
+    "src": "assets/slides/newsroom/slide-09.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/newsroom/slide-13.webp?v=20260724"
+    "src": "assets/slides/newsroom/slide-13.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/newsroom/slide-17.webp?v=20260724"
+    "src": "assets/slides/newsroom/slide-17.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/newsroom/slide-23.webp?v=20260724"
+    "src": "assets/slides/newsroom/slide-23.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/newsroom/slide-38.webp?v=20260724"
+    "src": "assets/slides/newsroom/slide-38.webp?v=20260724"
    }
   ]
  },
@@ -393,7 +393,7 @@ window.PROJECTS = [
     "dl": false
    },
    {
-    "href": "../assets/ppt/tohome.pptx",
+    "href": "assets/ppt/tohome.pptx",
     "label": "PPT 다운로드",
     "dl": true
    }
@@ -401,31 +401,31 @@ window.PROJECTS = [
   "slides": [
    {
     "cap": "",
-    "src": "../assets/slides/tohome/slide-01.webp?v=20260724"
+    "src": "assets/slides/tohome/slide-01.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/tohome/slide-04.webp?v=20260724"
+    "src": "assets/slides/tohome/slide-04.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/tohome/slide-06.webp?v=20260724"
+    "src": "assets/slides/tohome/slide-06.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/tohome/slide-07.webp?v=20260724"
+    "src": "assets/slides/tohome/slide-07.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/tohome/slide-08.webp?v=20260724"
+    "src": "assets/slides/tohome/slide-08.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/tohome/slide-10.webp?v=20260724"
+    "src": "assets/slides/tohome/slide-10.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/tohome/slide-11.webp?v=20260724"
+    "src": "assets/slides/tohome/slide-11.webp?v=20260724"
    }
   ]
  },
@@ -481,7 +481,7 @@ window.PROJECTS = [
     "dl": false
    },
    {
-    "href": "../assets/ppt/heights-store.pptx",
+    "href": "assets/ppt/heights-store.pptx",
     "label": "PPT 다운로드",
     "dl": true
    }
@@ -489,35 +489,35 @@ window.PROJECTS = [
   "slides": [
    {
     "cap": "",
-    "src": "../assets/slides/heights/slide-01.webp?v=20260724"
+    "src": "assets/slides/heights/slide-01.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/heights/slide-02.webp?v=20260724"
+    "src": "assets/slides/heights/slide-02.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/heights/slide-04.webp?v=20260724"
+    "src": "assets/slides/heights/slide-04.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/heights/slide-06.webp?v=20260724"
+    "src": "assets/slides/heights/slide-06.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/heights/slide-08.webp?v=20260724"
+    "src": "assets/slides/heights/slide-08.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/heights/slide-09.webp?v=20260724"
+    "src": "assets/slides/heights/slide-09.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/heights/slide-11.webp?v=20260724"
+    "src": "assets/slides/heights/slide-11.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/heights/slide-18.webp?v=20260724"
+    "src": "assets/slides/heights/slide-18.webp?v=20260724"
    }
   ]
  },
@@ -573,7 +573,7 @@ window.PROJECTS = [
     "dl": false
    },
    {
-    "href": "../assets/ppt/book-archive.pptx",
+    "href": "assets/ppt/book-archive.pptx",
     "label": "PPT 다운로드",
     "dl": true
    }
@@ -581,31 +581,31 @@ window.PROJECTS = [
   "slides": [
    {
     "cap": "",
-    "src": "../assets/slides/book/slide-01.webp?v=20260724"
+    "src": "assets/slides/book/slide-01.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/book/slide-02.webp?v=20260724"
+    "src": "assets/slides/book/slide-02.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/book/slide-04.webp?v=20260724"
+    "src": "assets/slides/book/slide-04.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/book/slide-05.webp?v=20260724"
+    "src": "assets/slides/book/slide-05.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/book/slide-07.webp?v=20260724"
+    "src": "assets/slides/book/slide-07.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/book/slide-09.webp?v=20260724"
+    "src": "assets/slides/book/slide-09.webp?v=20260724"
    },
    {
     "cap": "",
-    "src": "../assets/slides/book/slide-13.webp?v=20260724"
+    "src": "assets/slides/book/slide-13.webp?v=20260724"
    }
   ]
  }

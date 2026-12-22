@@ -18,7 +18,7 @@ window.I18N = {
    'contact.kicker': 'Looking for someone new?',
    'contact.l1': 'Let’s build', 'contact.l2': 'together.',
    'contact.lead': 'Service operations, website improvement, data analysis or AI content — let’s talk.<br>Résumé and cover letter are available by email.',
-   'foot': 'New design preview · <a href="../">Current site</a>',
+   'foot': 'Web · Data · AI Content', 'foot.c': '© 2026 Lim Sang Hoon',
    'detail.prev': 'Previous', 'detail.next': 'Next', 'w.more': 'View project ↗'
   },
   skills: ['All', 'Languages', 'Frameworks & Libraries', 'Data & Analytics', 'AI & Content', 'Tools & Deploy'],
@@ -71,7 +71,7 @@ window.I18N = {
    'contact.kicker': '新しい仲間をお探しですか？',
    'contact.l1': '一緒に', 'contact.l2': 'つくりましょう。',
    'contact.lead': 'サービス運営、ホームページ改善、データ分析、AIコンテンツ、何でもご相談ください。<br>履歴書・自己紹介書はメールでご請求ください。',
-   'foot': '新デザインのプレビュー · <a href="../">現在のサイトへ</a>',
+   'foot': 'Web · データ · AIコンテンツ', 'foot.c': '© 2026 イム・サンフン',
    'detail.prev': '前へ', 'detail.next': '次へ', 'w.more': '詳しく見る ↗'
   },
   skills: ['すべて', '言語', 'フレームワーク・ライブラリ', 'データ・分析', 'AI・コンテンツ', 'ツール・デプロイ'],

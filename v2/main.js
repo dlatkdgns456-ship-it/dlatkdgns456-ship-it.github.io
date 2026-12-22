@@ -26,6 +26,8 @@
     const tr = I18N[lang].projects[p.id] || {};
     return { ...p, ...tr, links: p.links.map((l, j) => ({ ...l, label: (tr.links || [])[j] || l.label })) };
   };
+  const SKN = { '생성형 AI 영상': { en: 'Generative AI Video', ja: '生成AI動画' } };
+  const skillItem = n => (lang !== 'ko' && SKN[n] && SKN[n][lang]) || n;
   const skillName = i => i < 0 ? (lang === 'ko' ? '전체' : I18N[lang].skills[0]) : (lang === 'ko' ? SKILLS[i].ko : I18N[lang].skills[i + 1]);
   const LANG_RGB = { ko: [126, 232, 182], en: [96, 160, 255], ja: [255, 168, 120] };
   let dotRGB = LANG_RGB.ko, wave = null;           // 언어 바꿀 때 퍼지는 파도
@@ -218,7 +220,7 @@
   sk.classList.add('all');
   sk.innerHTML = SKILLS.map((g, i) => `
     <div class="skill-group is-on" data-g="${i}"><h3>${esc(g.en)}</h3><div class="skill-grid blur-in">
-      ${g.items.map(s => `<div class="skill" style="--c:${light(s.hex) ? '#' + s.hex : '#eef3ef'}">${s.path ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.path}"/></svg>` : `<i class="txt-ic">${esc(s.name.slice(0, 3).toUpperCase())}</i>`}<span>${esc(s.name)}</span></div>`).join('')}
+      ${g.items.map(s => `<div class="skill" style="--c:${light(s.hex) ? '#' + s.hex : '#eef3ef'}">${s.path ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.path}"/></svg>` : `<i class="txt-ic">${esc(/[가-힣]/.test(s.name) ? 'AI' : s.name.slice(0, 3).toUpperCase())}</i>`}<span data-skn="${esc(s.name)}">${esc(skillItem(s.name))}</span></div>`).join('')}
     </div></div>`).join('');
   $$('.chip', tabs).forEach(c => c.addEventListener('click', () => {
     $$('.chip', tabs).forEach(x => x.classList.toggle('is-on', x === c));
@@ -234,6 +236,7 @@
     ...$$('[data-i18n]').map(el => ({ el, html: () => T(el.dataset.i18n), after: () => { if (el.matches('[data-words]') && window.__rewrapStatement) window.__rewrapStatement(); } })),
     ...$$('.p-row').flatMap(r => $$('[data-pi]', r).map(el => ({ el, html: () => esc(P(+r.dataset.i)[el.dataset.pi]) }))),
     ...$$('[data-sk]').map(el => ({ el, html: () => esc(skillName(+el.dataset.sk)) })),
+    ...$$('[data-skn]').map(el => ({ el, html: () => esc(skillItem(el.dataset.skn)) })),
   ];
   window.__i18nRefresh = () => targets().forEach(t => { t.el.innerHTML = t.html(); t.after && t.after(); });
   // 글을 단어 단위 조각으로 나눔 (강조 태그는 그대로 둠)

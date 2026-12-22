@@ -50,7 +50,7 @@ const group = new THREE.Group(); scene.add(group);
 const glow = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
 glow.position.z = -1.6; group.add(glow);
 
-fetch('./vendor/lsh-shape.json').then(r => r.json()).then(data => {
+fetch(new URL('./vendor/lsh-shape.json', import.meta.url)).then(r => r.json()).then(data => {
   const S = 1 / 100, cx = 650, cy = 667;              // 이미지 좌표 → 3D 좌표 (가운데 정렬, y 뒤집기)
   const toShape = pts => new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2((x - cx) * S, -(y - cy) * S)));
   const opt = { depth: 1.0, steps: 1, curveSegments: 4, bevelEnabled: true, bevelThickness: 0.13, bevelSize: 0.1, bevelSegments: 1 }; // 깎인 모서리
