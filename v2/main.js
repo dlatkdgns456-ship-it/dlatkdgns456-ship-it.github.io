@@ -86,47 +86,85 @@
   };
   requestAnimationFrame(draw);
 
-  /* ---------- 프로젝트 목록 ---------- */
-  const list = $('[data-projects]');
+  /* ---------- 프로젝트: 스크롤로 도는 3D 휠 (관람차·슬롯 릴 느낌) ---------- */
+  const list = $('[data-projects]'), wheel = $('[data-wheel]');
   list.innerHTML = PROJECTS.map((p, i) => `
-    <li class="p-row blur-in" data-i="${i}" data-cats="${p.cats.join(' ')}">
-      <button type="button" aria-label="${esc(p.title)} 자세히 보기">
-        <span class="p-num">${String(i + 1).padStart(2, '0')}</span>
-        <span class="p-main">
-          <span class="p-label" data-pi="label">${esc(p.label)}</span>
-          <span class="p-title" data-pi="title">${esc(p.title)}</span>
-          <span class="p-sub" data-pi="subtitle">${esc(p.subtitle)}</span>
+    <li class="p-row w-card" data-i="${i}" data-cats="${p.cats.join(' ')}">
+      <button type="button" aria-label="${esc(p.title)}">
+        <span class="w-media">${p.slides.slice(0, 4).map((s, j) => `<img src="${esc(s.src)}" alt="" ${j ? 'loading="lazy"' : ''} class="${j ? '' : 'on'}">`).join('')}</span>
+        <span class="w-shade"></span>
+        <span class="w-info">
+          <span class="p-num">${String(i + 1).padStart(2, '0')}</span>
+          <span class="p-main">
+            <span class="p-label" data-pi="label">${esc(p.label)}</span>
+            <span class="p-title" data-pi="title">${esc(p.title)}</span>
+            <span class="p-sub" data-pi="subtitle">${esc(p.subtitle)}</span>
+          </span>
+          <span class="w-open" aria-hidden="true">↗</span>
         </span>
-        <span class="p-thumb"><img src="${esc(p.slides[0].src)}" alt="" loading="lazy"></span>
       </button>
     </li>`).join('');
-
+  const cards = $$('.w-card'), wc = $('[data-wc]'), wt = $('[data-wt]'), wdots = $('[data-wdots]');
+  let order = cards.map((_, i) => i), wheelPos = 0, shownPos = 0, active = -1, cycle = null;
+  const STEP = 40 * Math.PI / 180;            // 카드 사이 각도
+  const PER = 0.8;                            // 카드 하나당 스크롤 길이(화면 높이 배수)
+  const layoutWheel = () => {
+    wheel.style.height = `${100 + (order.length - 1) * PER * 100}vh`;
+    cards.forEach(c => c.classList.toggle('is-hidden', !order.includes(+c.dataset.i)));
+    wdots.innerHTML = order.map(() => '<i></i>').join('');
+    wt.textContent = '/ ' + String(order.length).padStart(2, '0');
+  };
+  // 카드가 한가운데에서 잠깐 머물도록 계단 모양으로 진행
+  const dwell = x => { const f = x - Math.floor(x), k = Math.min(1, Math.max(0, (f - .18) / .64)); return Math.floor(x) + k * k * (3 - 2 * k); };
+  const setActive = j => {
+    if (j === active) return; active = j;
+    order.forEach((ci, k) => cards[ci].classList.toggle('is-active', k === j));
+    $$('i', wdots).forEach((d, k) => d.classList.toggle('on', k === j));
+    wc.textContent = String(order[j] + 1).padStart(2, '0');
+    clearInterval(cycle);
+    const imgs = $$('.w-media img', cards[order[j]]); let n = imgs.findIndex(im => im.classList.contains('on'));
+    if (imgs.length > 1 && !reduce) cycle = setInterval(() => { imgs[n].classList.remove('on'); n = (n + 1) % imgs.length; imgs[n].classList.add('on'); }, 2200);
+  };
+  const renderWheel = () => {
+    const h = cards[order[0]].offsetHeight || 400, R = h * 1.35;
+    order.forEach((ci, k) => {
+      const d = k - shownPos, ang = d * STEP, c = cards[ci], ad = Math.abs(d);
+      if (ad > 2.2) { c.style.visibility = 'hidden'; return; }
+      c.style.visibility = '';
+      c.style.transform = `translate(-50%,-50%) translate3d(0,${Math.sin(ang) * R}px,${(Math.cos(ang) - 1) * R}px) rotateX(${-ang}rad) scale(${1 - .3 * Math.min(ad, 1.4)})`;
+      c.style.opacity = Math.max(0, 1 - Math.max(0, ad - .6) * .55);
+      c.style.setProperty('--dim', Math.min(1, ad).toFixed(3));
+      c.style.zIndex = 100 - Math.round(ad * 10);
+    });
+    setActive(Math.min(order.length - 1, Math.max(0, Math.round(shownPos))));
+  };
+  const wheelST = () => ScrollTrigger.getAll().find(s => s.trigger === wheel);
+  layoutWheel();
+  ScrollTrigger.create({ trigger: wheel, start: 'top top', end: 'bottom bottom', onUpdate: st => { wheelPos = dwell(st.progress * (order.length - 1)); } });
+  gsap.ticker.add(() => {
+    const t = shownPos + (wheelPos - shownPos) * .16;
+    if (Math.abs(t - shownPos) > 1e-4 || active < 0) { shownPos = Math.abs(wheelPos - t) < 1e-4 ? wheelPos : t; renderWheel(); }
+  });
+  addEventListener('resize', renderWheel);
+  const spinTo = k => {
+    const st = wheelST(); if (!st) return;
+    const y = st.start + (st.end - st.start) * (k / Math.max(1, order.length - 1));
+    lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo({ top: y, behavior: 'smooth' });
+  };
+  cards.forEach(c => $('button', c).addEventListener('click', () => {
+    const k = order.indexOf(+c.dataset.i);
+    if (k === active) openDetail(+c.dataset.i); else spinTo(k);   // 가운데 카드는 상세, 위·아래 카드는 그 카드로 돌림
+  }));
   $$('.chip[data-filter]').forEach(c => c.addEventListener('click', () => {
     $$('.chip[data-filter]').forEach(x => x.classList.toggle('is-on', x === c));
     const f = c.dataset.filter;
-    $$('.p-row').forEach(r => {
-      const show = f === 'all' || r.dataset.cats.split(' ').includes(f);
-      r.classList.toggle('is-hidden', !show);
-      if (show) gsap.fromTo(r, { opacity: 0, y: 20, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5 });
-    });
-    ScrollTrigger.refresh();
+    order = cards.map((_, i) => i).filter(i => f === 'all' || PROJECTS[i].cats.includes(f));
+    active = -1; layoutWheel(); ScrollTrigger.refresh();
+    const st = wheelST();
+    wheelPos = shownPos = st ? dwell(st.progress * (order.length - 1)) : 0;
+    gsap.fromTo(list, { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: .5, clearProps: 'filter' });
+    renderWheel();
   }));
-
-  /* 마우스를 따라다니는 미리보기 (넘기면 슬라이드가 바뀜) */
-  const prev = $('.hover-preview'), prevImg = $('img', prev);
-  let px = innerWidth / 2, py = innerHeight / 2, tx = px, ty = py, slideTimer = null;
-  addEventListener('pointermove', e => { tx = e.clientX + 230; ty = e.clientY; });
-  gsap.ticker.add(() => { px += (tx - px) * .14; py += (ty - py) * .14; prev.style.left = px + 'px'; prev.style.top = py + 'px'; });
-  $$('.p-row').forEach(r => {
-    const p = PROJECTS[r.dataset.i];
-    r.addEventListener('pointerenter', () => {
-      let k = 0; prevImg.src = p.slides[0].src; prev.classList.add('on');
-      clearInterval(slideTimer);
-      slideTimer = setInterval(() => { k = (k + 1) % p.slides.length; prevImg.src = p.slides[k].src; }, 900);
-    });
-    r.addEventListener('pointerleave', () => { prev.classList.remove('on'); clearInterval(slideTimer); });
-    $('button', r).addEventListener('click', () => openDetail(+r.dataset.i));
-  });
 
   /* ---------- 프로젝트 상세 ---------- */
   const det = $('[data-detail]'), body = $('[data-detail-body]');
@@ -260,7 +298,7 @@
     });
     walk(el);
   };
-  const DECOR = '.hero-intro em, .p-num, .p-thumb, .card i, .skill svg, .skill .txt-ic, .chip:not([data-i18n]):not([data-sk]), .btn, .nav a, .lang, .logo3d-cap b, .scroll-cue';
+  const DECOR = '.hero-intro em, .p-num, .card i, .skill svg, .skill .txt-ic, .chip:not([data-i18n]):not([data-sk]), .btn, .nav a, .lang, .logo3d-cap b, .scroll-cue svg';
   function flipDecor() {
     $$(LETTERS).forEach(el => { if (visible(el.getBoundingClientRect()) && !reduce) splitChars(el); });
     $$(DECOR + ', .fc').forEach(el => {
