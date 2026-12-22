@@ -2,7 +2,7 @@
 window.I18N = {
  en: {
   ui: {
-   'hero.name': 'Lim Sang-Hun · Portfolio',
+   'hero.name': 'Lim Sang Hoon · Portfolio',
    'hero.intro': 'I listen to what people need, organize it, and use digital tools to turn it into <em>real results</em>. I improve a live website, measure its impact with <em>visit data</em>, and create <em>content</em> with generative AI.',
    'logo.hint.mouse': 'Move your mouse or scroll',
    'logo.hint.touch': 'Drag with your finger or scroll',
