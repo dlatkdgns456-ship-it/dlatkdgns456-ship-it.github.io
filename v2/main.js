@@ -18,7 +18,7 @@
   const KO = {};
   $$('[data-i18n]').forEach(el => { KO[el.dataset.i18n] = el.innerHTML.trim(); });
   KO['logo.hint.touch'] = '손가락으로 돌리거나 스크롤해 보세요';
-  KO['detail.prev'] = '이전'; KO['detail.next'] = '다음';
+  KO['detail.prev'] = '이전'; KO['detail.next'] = '다음'; KO['w.more'] = '자세히 보기 ↗';
   let lang = 'ko';
   const T = k => (lang === 'ko' ? KO[k] : (I18N[lang].ui[k] ?? KO[k])) ?? '';
   const P = i => {
@@ -91,17 +91,17 @@
   list.innerHTML = PROJECTS.map((p, i) => `
     <li class="p-row w-card" data-i="${i}" data-cats="${p.cats.join(' ')}">
       <button type="button" aria-label="${esc(p.title)}">
-        <span class="w-media">${p.slides.slice(0, 4).map((s, j) => `<img src="${esc(s.src)}" alt="" ${j ? 'loading="lazy"' : ''} class="${j ? '' : 'on'}">`).join('')}</span>
-        <span class="w-shade"></span>
         <span class="w-info">
           <span class="p-num">${String(i + 1).padStart(2, '0')}</span>
           <span class="p-main">
             <span class="p-label" data-pi="label">${esc(p.label)}</span>
             <span class="p-title" data-pi="title">${esc(p.title)}</span>
             <span class="p-sub" data-pi="subtitle">${esc(p.subtitle)}</span>
+            <span class="p-desc" data-pi="desc">${esc(p.desc)}</span>
+            <span class="w-more" data-i18n="w.more">자세히 보기 ↗</span>
           </span>
-          <span class="w-open" aria-hidden="true">↗</span>
         </span>
+        <span class="w-media">${p.slides.slice(0, 4).map((s, j) => `<img src="${esc(s.src)}" alt="" loading="lazy" class="${j ? '' : 'on'}">`).join('')}</span>
       </button>
     </li>`).join('');
   const cards = $$('.w-card'), wc = $('[data-wc]'), wt = $('[data-wt]'), wdots = $('[data-wdots]');
